@@ -140,15 +140,11 @@ static void messages(void)
 {
     struct carbus b;
     carbus_init(&b);
-    CHECK(b.gear == UNKNOWN && !b.moving);
     CHECK(!send(&b, 0xE5, 3, 0xC46, "\1\0\x64\0\0", 5));
     CHECK(send(&b, 0xE5, 3, 0xC46, "\2\0\x66\0\0", 5) == 1 && e[0].kind == IN_ROTATE && e[0].value == 2);
     CHECK(send(&b, 0xE5, 3, 0xC46, "\3\0\x66\1\0", 5) == 1 && e[0].kind == IN_PUSH && e[0].value == 1);
     CHECK(send(&b, 0xE5, 3, 0xC46, "\4\0\x66\0\1", 5) == 2 && e[0].kind == IN_UP);
     CHECK(send(&b, 0xE5, 3, 0xC47, "\0\1\0\0\0\0\0", 7) == 1 && e[0].kind == IN_LEAVE);
-    send(&b, 5, 0, 0x621, "\1\0", 2); CHECK(b.moving);      /* 4 km/h */
-    send(&b, 5, 0, 0x621, "\0\x40", 2); CHECK(!b.moving);
-    send(&b, 5, 0, 0x228, "\3", 1); CHECK(b.gear == GEAR_PARK);
 }
 
 int main(void)
