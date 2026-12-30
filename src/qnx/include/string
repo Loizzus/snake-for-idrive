@@ -1,0 +1,10 @@
+// Only the name: PluginApp has one virtual that takes a std::string, and its symbol must come out as libstdc++ 4 spells it.
+#ifndef QNX_STD_STRING
+#define QNX_STD_STRING
+namespace std {
+template <class C> struct char_traits;
+template <class T> class allocator;
+template <class C, class T = char_traits<C>, class A = allocator<C> > class basic_string;
+typedef basic_string<char> string;
+}
+#endif

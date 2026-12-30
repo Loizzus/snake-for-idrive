@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 1,
+  "id": "com.github.loizzus.snake",
+  "name": "Snake for iDrive",
+  "version": "1.0.0",
+  "requires": { "agent": ">=1.6.0" },
+  "install": {
+    "files": [
+      { "src": "payload/app/", "dest": "${app}/", "mode": "0644" },
+      { "src": "payload/bin/nbt-snake", "dest": "${app}/nbt-snake", "mode": "0755" },
+      { "src": "payload/plugin/", "dest": "${var_plugins}/Snake/", "mode": "0755" }
+    ],
+    "hooks": {
+      "preInstall": { "script": "scripts/end-game.sh", "timeout": 30 },
+      "preRemove": { "script": "scripts/end-game.sh", "timeout": 30 }
+    },
+    "reboot": "hmi-restart"
+  },
+  "logs": [
+    { "path": "/dev/shmem/nbt-snake.log" },
+    { "path": "/dev/shmem/nbt-snake.page" }
+  ],
+  "settings": {
+    "file": "${data}/snake.conf",
+    "options": [
+      { "key": "TURN_DEGREES", "label": "Turn per click of the knob",
+        "type": "int", "min": 5, "max": 45, "unit": "degrees", "default": 15, "applies": "app-start" },
+      { "key": "INVERT_TURN", "label": "Turn the other way", "type": "bool", "default": false, "applies": "app-start" }
+    ]
+  }
+}

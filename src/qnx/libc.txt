@@ -1,0 +1,12 @@
+# The functions Snake takes from the head unit's libc.so.3. Linking fails on anything that is not listed here.
+_Stderr __get_errno_ptr _init_libc exit abort
+access chdir getcwd close creat dup2 pipe read write lseek open mkdir fcntl isatty
+getppid sleep usleep clock_gettime spawn waitpid kill
+signal sigemptyset sigfillset sigaddset pthread_sigmask
+pthread_create pthread_mutex_init pthread_mutex_lock pthread_mutex_unlock
+dlopen dlsym dlerror
+malloc calloc realloc free atoi atof strtol strtoul getenv setenv unsetenv
+memcpy memmove memset memcmp strlen strcspn strcmp strncmp strcasecmp strncasecmp
+strcpy strncpy strcat strchr strrchr strstr strdup strerror
+fopen fclose fflush fread fwrite fseek ftell feof fgetc fgets fputc fputs putchar puts
+printf fprintf sprintf snprintf vfprintf vsnprintf sscanf fscanf remove rename

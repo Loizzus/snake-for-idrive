@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pluginApps>
+  <pluginApp applicationType="VehicleInformation" applicationWeight="224" text="SNAKE">
+    <entryButton id="1" action="10">
+      <properties>
+        <property id="23" value="2" />
+      </properties>
+    </entryButton>
+    <actions>
+      <hmiAction id="10" target="100" />
+    </actions>
+    <models>
+      <raDataModel id="52" modelType="Richtext" />
+    </models>
+    <events>
+      <focusEvent id="60" target="100" />
+    </events>
+    <hmiStates>
+      <hmiState id="100" text="SNAKE">
+        <components>
+          <label id="202" model="52">
+            <properties>
+              <property id="20" value="58" />
+              <property id="21" value="150" />
+              <property id="9" value="1080" />
+              <property id="10" value="40" />
+            </properties>
+          </label>
+        </components>
+      </hmiState>
+    </hmiStates>
+  </pluginApp>
+</pluginApps>
